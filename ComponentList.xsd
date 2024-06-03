@@ -2,17 +2,17 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
   <xs:element name="Components">
     <xs:complexType>
-      <xs:sequence>
-        <xs:element name="Optimized" >
+      <xs:choice maxOccurs="unbounded">
+        <xs:element name="Optimized" maxOccurs="1">
           <xs:complexType/>
         </xs:element>
         <xs:element name="DataComponent" maxOccurs="unbounded">
           <xs:complexType mixed="true">
-            <xs:attribute name="Locale" type="xs:NCName"/>
             <xs:attribute name="Type" use="required" type="DataType"/>
+            <xs:attribute name="Locale" type="xs:NCName"/>
           </xs:complexType>
         </xs:element>
-      </xs:sequence>
+      </xs:choice>
     </xs:complexType>
   </xs:element>
 

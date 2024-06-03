@@ -1,25 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:simpleType name="EModType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ExtensionMod"/>
+      <xs:enumeration value="Interface"/>
+      <xs:enumeration value="Gameplay"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EDocumentFlags">
+    <xs:restriction base="xs:string">
+      <!-- <xs:enumeration value="ActiveSectionRequired"/> -->
+      <!-- <xs:enumeration value="ArcadeCluster"/> -->
+      <xs:enumeration value="ArcadeShowLobby"/><!-- depracated -->
+      <xs:enumeration value="PreloadNoTrigger"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EGameSpeedValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Slower"/>
+      <xs:enumeration value="Slow"/>
+      <xs:enumeration value="Normal"/>
+      <xs:enumeration value="Fast"/>
+      <xs:enumeration value="Faster"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="DocumentFlagsValue">
+    <xs:sequence maxOccurs="unbounded">
+      <xs:element name="Value" type="EDocumentFlags"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ModTypeValue">
+    <xs:sequence maxOccurs="unbounded">
+      <xs:element name="Value" type="EModType"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SpeedValue">
+    <xs:sequence maxOccurs="unbounded">
+      <xs:element name="Value" type="EGameSpeedValue"/>
+    </xs:sequence>
+  </xs:complexType>
+  
   <xs:element name="DocInfo">
     <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" ref="Flags"/>
-        <xs:element minOccurs="0" ref="ModType"/>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element minOccurs="0" name="Flags" type="DocumentFlagsValue"/>
+        <xs:element minOccurs="0" name="ModType" type="ModTypeValue"/>
         <xs:element minOccurs="0" ref="Icon"/>
         <xs:element minOccurs="0" ref="Tutorial"/>
         <xs:element minOccurs="0" ref="Dependencies"/>
         <xs:element minOccurs="0" ref="Screenshot"/>
         <xs:element minOccurs="0" ref="ScreenshotHowToPlay"/>
+        <xs:element minOccurs="0" ref="HowToPlayAdvanced"/>
         <xs:element minOccurs="0" ref="PatchNote"/>
         <xs:element minOccurs="0" ref="Preload"/>
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="ModType">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element ref="Value"/>
-      </xs:sequence>
+      </xs:choice>
     </xs:complexType>
   </xs:element>
   <xs:element name="Icon">
@@ -31,13 +68,13 @@
   </xs:element>
   <xs:element name="Tutorial">
     <xs:complexType>
-      <xs:sequence>
-        <xs:element ref="Type"/>
-        <xs:element minOccurs="0" ref="VariantIndex"/>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element minOccurs="1" ref="Type"/>
+        <xs:element ref="VariantIndex"/>
         <xs:element ref="VariantCategory"/>
         <xs:element ref="VariantMode"/>
-        <xs:element minOccurs="0" ref="GameSpeed"/>
-      </xs:sequence>
+        <xs:element name="GameSpeed" type="SpeedValue"/>
+      </xs:choice>
     </xs:complexType>
   </xs:element>
   <xs:element name="Type">
@@ -68,13 +105,6 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GameSpeed">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element ref="Value"/>
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
   <xs:element name="Dependencies">
     <xs:complexType>
       <xs:sequence>
@@ -97,6 +127,20 @@
         <xs:element ref="File"/>
         <xs:element ref="CaptionId"/>
         <xs:element ref="Flags"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Value"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HowToPlayAdvanced">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="ListType"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
