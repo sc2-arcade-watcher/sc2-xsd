@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="Components">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Optimized" >
+          <xs:complexType/>
+        </xs:element>
+        <xs:element name="DataComponent" maxOccurs="unbounded">
+          <xs:complexType mixed="true">
+            <xs:attribute name="Locale" type="xs:NCName"/>
+            <xs:attribute name="Type" use="required" type="DataType"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="DataType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="gada"/>
+      <xs:enumeration value="text"/>
+      <xs:enumeration value="info"/>
+      <xs:enumeration value="mapi"/>
+      <xs:enumeration value="trig"/>
+      <xs:enumeration value="terr"/>
+      <xs:enumeration value="plob"/>
+      <xs:enumeration value="aiai"/>
+      <xs:enumeration value="cuts"/>
+      <xs:enumeration value="regi"/>
+      <xs:enumeration value="font"/>
+      <xs:enumeration value="attr"/>
+      <xs:enumeration value="uiui"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="Attributes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Attribute"/>
+        <xs:element ref="DefaultVariants"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Variant"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DefaultVariants">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Variant">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Id"/>
+        <xs:element ref="CategoryId"/>
+        <xs:element ref="ModeId"/>
+        <xs:sequence minOccurs="0">
+          <xs:element ref="ModeName"/>
+          <xs:element ref="ModeDesc"/>
+        </xs:sequence>
+        <xs:element ref="MaxTeamSize"/>
+        <xs:element minOccurs="0" ref="IsDefault"/>
+        <xs:element maxOccurs="unbounded" ref="AttributeHidden"/>
+        <xs:element maxOccurs="unbounded" ref="Attribute"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CategoryId">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ModeId">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ModeName">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ModeDesc">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MaxTeamSize">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsDefault">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="AttributeHidden">
+    <xs:complexType>
+      <xs:attribute name="Id" use="required" type="xs:integer"/>
+      <xs:attribute name="Namespace" use="required" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Attribute">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:sequence minOccurs="0">
+          <xs:element ref="Id"/>
+          <xs:element ref="Type"/>
+          <xs:element ref="Name"/>
+        </xs:sequence>
+        <xs:element minOccurs="0" ref="Description"/>
+        <xs:sequence minOccurs="0">
+          <xs:element ref="Availability"/>
+          <xs:element ref="Visibility"/>
+          <xs:element ref="Access"/>
+        </xs:sequence>
+        <xs:element minOccurs="0" ref="Requirement"/>
+        <xs:element minOccurs="0" ref="PublicLocked"/>
+        <xs:element minOccurs="0" ref="Hidden"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Value"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Default"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="ValueHidden"/>
+      </xs:sequence>
+      <xs:attribute name="Id" type="xs:integer"/>
+      <xs:attribute name="Namespace" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Type">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:NCName"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Availability">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:NCName"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Visibility">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:NCName"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Access">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:NCName"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Requirement">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Attribute"/>
+        <xs:element ref="Value"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PublicLocked">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="Hidden">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="Default">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Slot"/>
+        <xs:element ref="Value"/>
+        <xs:element minOccurs="0" ref="Locked"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Slot">
+    <xs:complexType>
+      <xs:attribute name="Id" use="required" type="xs:NMTOKEN"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Locked">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="ValueHidden">
+    <xs:complexType>
+      <xs:attribute name="Id" use="required" type="xs:integer"/>
+      <xs:attribute name="Slot" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Id">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Name">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Description">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Value">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:sequence minOccurs="0">
+          <xs:element ref="Id"/>
+          <xs:element ref="Name"/>
+        </xs:sequence>
+        <xs:element minOccurs="0" ref="Description"/>
+        <xs:element minOccurs="0" ref="Icon"/>
+      </xs:sequence>
+      <xs:attribute name="Id" type="xs:integer"/>
+      <xs:attribute name="Index" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Icon">
+    <xs:complexType>
+      <xs:attribute name="Value" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
