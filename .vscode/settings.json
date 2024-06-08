@@ -1,0 +1,9 @@
+{
+    "xml.symbols.maxItemsComputed": 125000,
+    "xml.completion.autoCloseTags": true,
+    "xml.completion.autoCloseRemovesContent": true,
+    "xml.format.emptyElements": "collapse",
+    "xml.format.spaceBeforeEmptyCloseTag": true,
+    "xml.format.splitAttributes": "preserve",
+    "xml.format.maxLineWidth": 0,
+}
