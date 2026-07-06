@@ -16,21 +16,26 @@
     </xs:complexType>
   </xs:element>
 
+  <!-- The 15 ComponentType FourCCs (enum index in comment), per the RE'd
+       ComponentType enum in file-format/component-list.md. Comment = default
+       component file name. -->
   <xs:simpleType name="DataType">
     <xs:restriction base="xs:string">
-      <xs:enumeration value="gada"/>
-      <xs:enumeration value="text"/>
-      <xs:enumeration value="info"/>
-      <xs:enumeration value="mapi"/>
-      <xs:enumeration value="trig"/>
-      <xs:enumeration value="terr"/>
-      <xs:enumeration value="plob"/>
-      <xs:enumeration value="aiai"/>
-      <xs:enumeration value="cuts"/>
-      <xs:enumeration value="regi"/>
-      <xs:enumeration value="font"/>
-      <xs:enumeration value="attr"/>
-      <xs:enumeration value="uiui"/>
+      <xs:enumeration value="info"/><!-- 0  DocumentInfo -->
+      <xs:enumeration value="text"/><!-- 1  GameText -->
+      <xs:enumeration value="gada"/><!-- 2  GameData -->
+      <xs:enumeration value="attr"/><!-- 3  Attributes -->
+      <xs:enumeration value="aiai"/><!-- 4  CustomAI -->
+      <xs:enumeration value="uiui"/><!-- 5  (product-specific) -->
+      <xs:enumeration value="cuts"/><!-- 6  Cutscenes/Index -->
+      <xs:enumeration value="font"/><!-- 7  (product-specific) -->
+      <xs:enumeration value="mapi"/><!-- 8  MapInfo -->
+      <xs:enumeration value="terr"/><!-- 9  t3Terrain.xml -->
+      <xs:enumeration value="plob"/><!-- 10 Objects -->
+      <xs:enumeration value="regi"/><!-- 11 Regions -->
+      <xs:enumeration value="trig"/><!-- 12 Triggers -->
+      <xs:enumeration value="cine"/><!-- 13 Cinematics -->
+      <xs:enumeration value="stdi"/><!-- 14 StandardInfo.xml -->
     </xs:restriction>
   </xs:simpleType>
 </xs:schema>
